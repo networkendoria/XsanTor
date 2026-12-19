@@ -982,7 +982,7 @@ def build():
     zpath = os.path.join(ROOT, "XsanTor.zip")
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for rel, data in sorted(FILES):
-            zi = zipfile.ZipInfo("XsanTor/" + rel, date_time=(2025, 3, 25, 0, 0, 0))
+            zi = zipfile.ZipInfo(rel, date_time=(2025, 3, 25, 0, 0, 0))
             zi.compress_type = zipfile.ZIP_DEFLATED
             zi.external_attr = 0o644 << 16
             z.writestr(zi, data)
