@@ -16,18 +16,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
-      - name: Fix zip root layout (one-time)
-        run: sed -i 's|ZipInfo("XsanTor/" + rel|ZipInfo(rel|' build_pack.py
       - name: Build pack
         run: python3 build_pack.py
-      - name: Commit fix and zip
+      - name: Commit zip
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f build_pack.py XsanTor.zip
+          git add -f XsanTor.zip
           if git diff --cached --quiet; then
-            echo "up to date"
+            echo "XsanTor.zip is up to date"
           else
-            git commit -m "Fix XsanTor.zip layout: pack.mcmeta at zip root"
+            git commit -m "Build XsanTor.zip"
             git push
           fi
